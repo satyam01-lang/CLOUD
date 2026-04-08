@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Lab Practical — Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f5f5f7;
+    --light-gray: #e8e8ed;
+    --mid-gray: #d2d2d7;
+    --text-secondary: #6e6e73;
+    --text-primary: #1d1d1f;
+    --black: #000000;
+    --code-bg: #1d1d1f;
+    --code-text: #f5f5f7;
+    --code-green: #30d158;
+    --code-blue: #64d2ff;
+    --code-yellow: #ffd60a;
+    --tag-docker: #e8f4fd;
+    --tag-docker-text: #0a6d96;
+    --tag-k8s: #e8f5ee;
+    --tag-k8s-text: #0a7a3c;
+    --tag-azure: #f0eeff;
+    --tag-azure-text: #4a35c4;
+    --tag-ci: #fff4e8;
+    --tag-ci-text: #8a4a00;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--white);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HEADER ─────────────────────────────── */
+  header {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--light-gray);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .header-title {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: var(--light-gray);
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--black);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  /* ─── HERO ─────────────────────────────── */
+  .hero {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem 3rem;
+  }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--mid-gray);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ─── FILTER PILLS ─────────────────────────────── */
+  .filter-bar {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 2.5rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-size: 13px;
+    font-weight: 400;
+    padding: 5px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--mid-gray);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+
+  .pill:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+  }
+
+  .pill.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--white);
+  }
+
+  /* ─── MAIN CONTENT ─────────────────────────────── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 3rem 0 1rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.docker { background: #e8f4fd; }
+  .section-icon.k8s { background: #e8f5ee; }
+  .section-icon.azure { background: #f0eeff; }
+  .section-icon.ci { background: #fff4e8; }
+
+  .section-name {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .section-count {
+    font-size: 12px;
+    color: var(--mid-gray);
+    margin-left: auto;
+  }
+
+  /* ─── CARD ─────────────────────────────── */
+  .card {
+    border: 1px solid var(--light-gray);
+    border-radius: 16px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: var(--white);
+  }
+
+  .card:hover {
+    border-color: var(--mid-gray);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .card.open {
+    border-color: var(--text-primary);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .card-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
+    font-family: inherit;
+    transition: background 0.15s ease;
+  }
+
+  .card-trigger:hover { background: var(--off-white); }
+  .card.open .card-trigger { background: transparent; }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    min-width: 22px;
+    padding-top: 3px;
+    font-weight: 400;
+  }
+
+  .card-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .card-preview {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card.open .card-preview { display: none; }
+
+  .card-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  .tag-docker { background: var(--tag-docker); color: var(--tag-docker-text); }
+  .tag-k8s { background: var(--tag-k8s); color: var(--tag-k8s-text); }
+  .tag-azure { background: var(--tag-azure); color: var(--tag-azure-text); }
+  .tag-ci { background: var(--tag-ci); color: var(--tag-ci-text); }
+
+  .chevron-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .chevron-icon svg {
+    transition: transform 0.25s ease;
+    fill: var(--text-secondary);
+  }
+
+  .card.open .chevron-icon {
+    background: var(--text-primary);
+  }
+
+  .card.open .chevron-icon svg {
+    fill: var(--white);
+    transform: rotate(180deg);
+  }
+
+  /* ─── CARD BODY ─────────────────────────────── */
+  .card-body {
+    display: none;
+    padding: 0 22px 24px 58px;
+    animation: slideDown 0.25s ease;
+  }
+
+  .card.open .card-body { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--light-gray);
+    margin-bottom: 20px;
+  }
+
+  /* ─── EXPLANATION BOX ─────────────────────────────── */
+  .explain-box {
+    background: var(--off-white);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+
+  .explain-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .explain-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+
+  .explain-text strong {
+    font-weight: 500;
+  }
+
+  /* ─── CODE BLOCK ─────────────────────────────── */
+  .code-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    margin-top: 16px;
+  }
+
+  .code-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--code-text);
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .code-block .cmd { color: var(--code-green); }
+  .code-block .flag { color: var(--code-blue); }
+  .code-block .comment { color: #6e6e73; font-style: italic; }
+  .code-block .key { color: var(--code-yellow); }
+  .code-block .val { color: var(--code-text); }
+
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #888;
+    font-size: 11px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 400;
+  }
+
+  .copy-btn:hover { background: rgba(255,255,255,0.2); color: var(--white); }
+  .copy-btn.copied { color: var(--code-green); }
+
+  /* ─── STEPS ─────────────────────────────── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .step-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .step-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  /* ─── VIVA TIP ─────────────────────────────── */
+  .viva-tip {
+    border: 1px solid var(--light-gray);
+    border-left: 3px solid var(--text-primary);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin-top: 18px;
+    background: var(--white);
+  }
+
+  .viva-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+  }
+
+  .viva-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  /* ─── KEY TERMS ─────────────────────────────── */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .term-card {
+    background: var(--off-white);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .term-word {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .term-def {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ─── HIDDEN STATE ─────────────────────────────── */
+  .card.hidden { display: none; }
+
+  /* ─── FOOTER ─────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid var(--light-gray);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  footer strong {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* ─── SCROLLBAR ─────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--mid-gray); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.2rem 2rem; }
+    .filter-bar, main { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .card-body { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .hero-title { font-size: 2rem; }
+    .tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <span class="header-title">Cloud Lab Practical</span>
+    <span class="header-sub">TY-BCA — Cloud Infrastructure &amp; Orchestration</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Exam prep</div>
+  <h1 class="hero-title">Everything you need.<br><em>Nothing you don't.</em></h1>
+  <p class="hero-desc">15 practicals explained simply — what it is, why it matters, and the exact commands to run. Click any card to expand.</p>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <button class="pill active" onclick="filter('all', this)">All 15</button>
+  <button class="pill" onclick="filter('docker', this)">🐳 Docker</button>
+  <button class="pill" onclick="filter('k8s', this)">☸ Kubernetes</button>
+  <button class="pill" onclick="filter('azure', this)">☁ Azure</button>
+  <button class="pill" onclick="filter('ci', this)">⚙ CI/CD</button>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- ═══ DOCKER SECTION ═══ -->
+  <div class="section-header" data-cat="docker">
+    <div class="section-icon docker">🐳</div>
+    <span class="section-name">Docker</span>
+    <span class="section-count">8 practicals</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="card" data-cat="docker" id="card1">
+    <button class="card-trigger" onclick="toggle('card1')">
+      <span class="card-num">01</span>
+      <div class="card-main">
+        <div class="card-title">List running & stopped containers</div>
+        <div class="card-preview">Two commands — docker ps and docker ps -a</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Docker CLI</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is this?</div>
+        <div class="explain-text">
+          Docker is software that packages your application into a <strong>container</strong> — think of it like a sealed box that contains your app plus everything it needs to run. This practical asks you to simply <em>see</em> what containers are currently running on your machine, and which ones have stopped.
+        </div>
+      </div>
+      <div class="code-label">Commands</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker ps</span>            <span class="comment"># shows only RUNNING containers</span>
+<span class="cmd">docker ps</span> <span class="flag">-a</span>          <span class="comment"># shows ALL containers (running + stopped)</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker ps\ndocker ps -a')">Copy</button>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">If sir asks you</div>
+        <div class="viva-text">"-a means 'all'. Without -a, Docker only shows you active containers. With -a, it shows everything including containers that have finished running."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card" data-cat="docker" id="card2">
+    <button class="card-trigger" onclick="toggle('card2')">
+      <span class="card-num">02</span>
+      <div class="card-main">
+        <div class="card-title">Run Nginx container & access in browser</div>
+        <div class="card-preview">docker run -d -p 8080:80 --name mynginx nginx</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Docker</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is this?</div>
+        <div class="explain-text">
+          <strong>Nginx</strong> is a popular web server — it serves websites. Docker Hub is like an app store for container images. This practical pulls the Nginx image from Docker Hub and runs it inside a container, then you access it via your browser just like visiting a website. <strong>Port mapping</strong> is what makes this possible — it connects your laptop's port to the container's internal port.
+        </div>
+      </div>
+      <div class="code-label">Command</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker run</span> <span class="flag">-d</span> <span class="flag">-p</span> <span class="val">8080:80</span> <span class="flag">--name</span> <span class="val">mynginx</span> <span class="val">nginx</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker run -d -p 8080:80 --name mynginx nginx')">Copy</button>
+      </div>
+      <div class="terms-grid">
+        <div class="term-card"><div class="term-word">-d</div><div class="term-def">Detached — runs in background, frees your terminal</div></div>
+        <div class="term-card"><div class="term-word">-p 8080:80</div><div class="term-def">Your laptop's port 8080 → container's port 80</div></div>
+        <div class="term-card"><div class="term-word">--name</div><div class="term-def">Give it a friendly name instead of a random ID</div></div>
+        <div class="term-card"><div class="term-word">nginx</div><div class="term-def">The image to pull from Docker Hub</div></div>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">Accessing in browser</div>
+        <div class="viva-text">Open any browser → type <strong>http://localhost:8080</strong> → you should see the green Nginx Welcome Page. That's your proof it's working.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card" data-cat="docker" id="card4">
+    <button class="card-trigger" onclick="toggle('card4')">
+      <span class="card-num">04</span>
+      <div class="card-main">
+        <div class="card-title">Pull Ubuntu image & run as container</div>
+        <div class="card-preview">docker pull ubuntu → docker run -it ubuntu</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Docker Hub</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is this?</div>
+        <div class="explain-text">
+          Ubuntu is a Linux operating system. This practical shows you that Docker isn't just for web servers — you can run an entire <strong>operating system</strong> inside a container. When you pull Ubuntu and run it interactively, it's like opening a mini Linux computer inside your terminal. Whatever you do inside doesn't affect your real machine.
+        </div>
+      </div>
+      <div class="code-label">Commands</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker pull</span> <span class="val">ubuntu</span>     <span class="comment"># downloads ubuntu image from Docker Hub</span>
+<span class="cmd">docker run</span> <span class="flag">-it</span> <span class="val">ubuntu</span>   <span class="comment"># runs it with an interactive terminal</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker pull ubuntu\ndocker run -it ubuntu')">Copy</button>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">If sir asks</div>
+        <div class="viva-text">-it = -i (interactive, keeps input open) + -t (allocates a pseudo-terminal). Together they give you a live shell inside the container. Type <strong>exit</strong> to leave.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="card" data-cat="docker" id="card12">
+    <button class="card-trigger" onclick="toggle('card12')">
+      <span class="card-num">12</span>
+      <div class="card-main">
+        <div class="card-title">Demonstrate 5 Docker commands</div>
+        <div class="card-preview">images, ps -a, stop, rm, rmi</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Docker CLI</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is this?</div>
+        <div class="explain-text">Docker has dozens of commands but you only need to demonstrate 5. These 5 cover the full lifecycle — <strong>see images → see containers → stop → delete container → delete image</strong>. Pick these, they're clean and logical.</div>
+      </div>
+      <div class="code-label">The 5 commands to show</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker images</span>            <span class="comment"># 1. list all downloaded images</span>
+<span class="cmd">docker ps</span> <span class="flag">-a</span>             <span class="comment"># 2. list all containers</span>
+<span class="cmd">docker stop</span> <span class="val">mynginx</span>      <span class="comment"># 3. stop a running container</span>
+<span class="cmd">docker rm</span> <span class="val">mynginx</span>        <span class="comment"># 4. remove/delete the container</span>
+<span class="cmd">docker rmi</span> <span class="val">nginx</span>         <span class="comment"># 5. remove the image itself</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker images\ndocker ps -a\ndocker stop mynginx\ndocker rm mynginx\ndocker rmi nginx')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="card" data-cat="docker" id="card13">
+    <button class="card-trigger" onclick="toggle('card13')">
+      <span class="card-num">13</span>
+      <div class="card-main">
+        <div class="card-title">Create 1 container using Docker</div>
+        <div class="card-preview">Single command, one container</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Docker</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is this?</div>
+        <div class="explain-text">The simplest possible practical. One command creates and starts a container. Docker automatically downloads the image from Docker Hub if you don't already have it.</div>
+      </div>
+      <div class="code-label">Command</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker run</span> <span class="flag">-d</span> <span class="flag">--name</span> <span class="val">mycontainer</span> <span class="val">nginx</span>
+<span class="cmd">docker ps</span>   <span class="comment"># verify it's running</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker run -d --name mycontainer nginx\ndocker ps')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="card" data-cat="docker" id="card14">
+    <button class="card-trigger" onclick="toggle('card14')">
+      <span class="card-num">14</span>
+      <div class="card-main">
+        <div class="card-title">Demonstrate port mapping for Docker</div>
+        <div class="card-preview">-p HOST_PORT:CONTAINER_PORT</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Networking</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is port mapping?</div>
+        <div class="explain-text">
+          A container lives in its own isolated network — it's like a sealed room. By default, no one outside can reach it. <strong>Port mapping (-p)</strong> creates a door. You're saying: "if someone knocks on port 9090 of my laptop, route that traffic to port 80 inside the container." Without this, your app runs but you can never access it from a browser.
+        </div>
+      </div>
+      <div class="code-label">Command</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker run</span> <span class="flag">-d</span> <span class="flag">-p</span> <span class="val">9090:80</span> <span class="flag">--name</span> <span class="val">portdemo</span> <span class="val">nginx</span>
+
+<span class="comment"># Check the PORTS column — it shows 0.0.0.0:9090->80/tcp</span>
+<span class="cmd">docker ps</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker run -d -p 9090:80 --name portdemo nginx\ndocker ps')">Copy</button>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">Access it</div>
+        <div class="viva-text">Open browser → <strong>http://localhost:9090</strong> — Nginx loads. That proves port mapping is working.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="card" data-cat="docker" id="card15">
+    <button class="card-trigger" onclick="toggle('card15')">
+      <span class="card-num">15</span>
+      <div class="card-main">
+        <div class="card-title">Build Docker image from Dockerfile & run</div>
+        <div class="card-preview">Write Dockerfile → build → run</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-docker">Dockerfile</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is a Dockerfile?</div>
+        <div class="explain-text">A Dockerfile is a plain text recipe that tells Docker how to build your custom image. Instead of using someone else's image directly, you describe what goes inside yours — which base OS, which files to copy, which port to open. Docker reads this file and bakes your image from scratch.</div>
+      </div>
+      <div class="code-label">Step 1 — Create a file named "Dockerfile" (no extension)</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="key">FROM</span> <span class="val">nginx</span>
+<span class="key">COPY</span> <span class="val">index.html /usr/share/nginx/html/index.html</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'FROM nginx\nCOPY index.html /usr/share/nginx/html/index.html')">Copy</button>
+      </div>
+      <div class="code-label">Step 2 — Create index.html in the same folder</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="val">&lt;h1&gt;Hello from my Docker image!&lt;/h1&gt;</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, '<h1>Hello from my Docker image!</h1>')">Copy</button>
+      </div>
+      <div class="code-label">Step 3 — Build & run</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker build</span> <span class="flag">-t</span> <span class="val">mywebapp</span> <span class="val">.</span>      <span class="comment"># . means "look here for Dockerfile"</span>
+<span class="cmd">docker run</span> <span class="flag">-d</span> <span class="flag">-p</span> <span class="val">8888:80</span> <span class="val">mywebapp</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker build -t mywebapp .\ndocker run -d -p 8888:80 mywebapp')">Copy</button>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">Visit</div>
+        <div class="viva-text">http://localhost:8888 — you'll see "Hello from my Docker image!" — your custom image is live.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="card" data-cat="docker" id="card8">
+    <button class="card-trigger" onclick="toggle('card8')">
+      <span class="card-num">08</span>
+      <div class="card-main">
+        <div class="card-title">Build Docker image & push to Azure Container Registry</div>
+        <div class="card-preview">Build → tag → login to ACR → push</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-azure">Docker + Azure</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is ACR?</div>
+        <div class="explain-text">
+          <strong>Azure Container Registry (ACR)</strong> is Microsoft's private version of Docker Hub. Instead of pushing your image to the public internet, you push it to your own private registry inside your Azure account. Companies use this so their app images stay secure and private.
+        </div>
+      </div>
+      <div class="code-label">Steps</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">In Azure Portal → search "Container Registry" → Create → give it a name like <strong>myregistry123</strong> → Review + Create</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Go to ACR → Settings → Access keys → Enable "Admin user" → copy username & password</div></div>
+      </div>
+      <div class="code-label">Commands</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker build</span> <span class="flag">-t</span> <span class="val">mywebapp .</span>
+
+<span class="cmd">docker tag</span> <span class="val">mywebapp myregistry123.azurecr.io/mywebapp:v1</span>
+
+<span class="cmd">docker login</span> <span class="val">myregistry123.azurecr.io</span>
+<span class="comment"># enter username and password from Access keys page</span>
+
+<span class="cmd">docker push</span> <span class="val">myregistry123.azurecr.io/mywebapp:v1</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker build -t mywebapp .\ndocker tag mywebapp myregistry123.azurecr.io/mywebapp:v1\ndocker login myregistry123.azurecr.io\ndocker push myregistry123.azurecr.io/mywebapp:v1')">Copy</button>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">Key concept</div>
+        <div class="viva-text">The tag format <strong>registryname.azurecr.io/imagename:version</strong> is mandatory. Docker uses this to know WHERE to push the image. Without tagging it with the ACR address, push will fail.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ KUBERNETES SECTION ═══ -->
+  <div class="section-header" data-cat="k8s">
+    <div class="section-icon k8s">☸</div>
+    <span class="section-name">Kubernetes</span>
+    <span class="section-count">3 practicals</span>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card" data-cat="k8s" id="card5">
+    <button class="card-trigger" onclick="toggle('card5')">
+      <span class="card-num">05</span>
+      <div class="card-main">
+        <div class="card-title">Create a Kubernetes Pod with Nginx</div>
+        <div class="card-preview">kubectl run mynginxpod --image=nginx</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-k8s">Kubernetes</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is a Pod?</div>
+        <div class="explain-text">
+          <strong>Kubernetes (K8s)</strong> is a system that manages many containers across multiple machines. A <strong>Pod</strong> is the smallest unit in Kubernetes — it's a wrapper around one or more containers. Think of Docker as running one container on one machine. Kubernetes is the manager that runs thousands of containers across hundreds of machines automatically.
+        </div>
+      </div>
+      <div class="code-label">Method 1 — One command (fastest for practical)</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">kubectl run</span> <span class="val">mynginxpod</span> <span class="flag">--image=</span><span class="val">nginx</span>
+<span class="cmd">kubectl get pods</span>    <span class="comment"># verify it's running</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'kubectl run mynginxpod --image=nginx\nkubectl get pods')">Copy</button>
+      </div>
+      <div class="code-label">Method 2 — YAML file (more formal, shows you understand structure)</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="comment"># pod.yaml</span>
+<span class="key">apiVersion:</span> <span class="val">v1</span>
+<span class="key">kind:</span> <span class="val">Pod</span>
+<span class="key">metadata:</span>
+  <span class="key">name:</span> <span class="val">mynginxpod</span>
+<span class="key">spec:</span>
+  <span class="key">containers:</span>
+  <span class="flag">- name:</span> <span class="val">nginx</span>
+    <span class="key">image:</span> <span class="val">nginx</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'apiVersion: v1\nkind: Pod\nmetadata:\n  name: mynginxpod\nspec:\n  containers:\n  - name: nginx\n    image: nginx')">Copy</button>
+      </div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">kubectl apply</span> <span class="flag">-f</span> <span class="val">pod.yaml</span>
+<span class="cmd">kubectl get pods</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'kubectl apply -f pod.yaml\nkubectl get pods')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card" data-cat="k8s" id="card6">
+    <button class="card-trigger" onclick="toggle('card6')">
+      <span class="card-num">06</span>
+      <div class="card-main">
+        <div class="card-title">Deploy Kubernetes Deployment with 3 replicas</div>
+        <div class="card-preview">3 identical pods running simultaneously</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-k8s">Deployment</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">Pod vs Deployment</div>
+        <div class="explain-text">
+          A <strong>Pod</strong> is just one instance of your app. A <strong>Deployment</strong> is smarter — you tell it "I want 3 copies of my app always running" and Kubernetes handles the rest. If one pod crashes, Kubernetes automatically starts a new one. This is called <strong>self-healing</strong>. 3 replicas = 3 identical pods running simultaneously for high availability.
+        </div>
+      </div>
+      <div class="code-label">Method 1 — Direct command</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">kubectl create deployment</span> <span class="val">myapp</span> <span class="flag">--image=</span><span class="val">nginx</span> <span class="flag">--replicas=</span><span class="val">3</span>
+<span class="cmd">kubectl get deployments</span>
+<span class="cmd">kubectl get pods</span>       <span class="comment"># you should see 3 pods</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'kubectl create deployment myapp --image=nginx --replicas=3\nkubectl get deployments\nkubectl get pods')">Copy</button>
+      </div>
+      <div class="code-label">Method 2 — YAML (know the structure)</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="key">apiVersion:</span> <span class="val">apps/v1</span>
+<span class="key">kind:</span> <span class="val">Deployment</span>
+<span class="key">metadata:</span>
+  <span class="key">name:</span> <span class="val">myapp</span>
+<span class="key">spec:</span>
+  <span class="key">replicas:</span> <span class="val">3</span>
+  <span class="key">selector:</span>
+    <span class="key">matchLabels:</span>
+      <span class="key">app:</span> <span class="val">myapp</span>
+  <span class="key">template:</span>
+    <span class="key">metadata:</span>
+      <span class="key">labels:</span>
+        <span class="key">app:</span> <span class="val">myapp</span>
+    <span class="key">spec:</span>
+      <span class="key">containers:</span>
+      <span class="flag">- name:</span> <span class="val">nginx</span>
+        <span class="key">image:</span> <span class="val">nginx</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: myapp\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: myapp\n  template:\n    metadata:\n      labels:\n        app: myapp\n    spec:\n      containers:\n      - name: nginx\n        image: nginx')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="card" data-cat="k8s" id="card11">
+    <button class="card-trigger" onclick="toggle('card11')">
+      <span class="card-num">11</span>
+      <div class="card-main">
+        <div class="card-title">Demonstrate 5 Kubernetes commands</div>
+        <div class="card-preview">get pods, get nodes, describe, delete, get deployments</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-k8s">kubectl</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is kubectl?</div>
+        <div class="explain-text"><strong>kubectl</strong> (pronounced "kube-cuttle" or "kube-control") is the command-line tool for talking to Kubernetes. Everything you do in Kubernetes — create, list, delete, inspect — goes through kubectl.</div>
+      </div>
+      <div class="code-label">The 5 commands</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">kubectl get pods</span>                    <span class="comment"># 1. list all running pods</span>
+<span class="cmd">kubectl get nodes</span>                   <span class="comment"># 2. list cluster machines</span>
+<span class="cmd">kubectl describe pod</span> <span class="val">mynginxpod</span>    <span class="comment"># 3. deep info about a pod</span>
+<span class="cmd">kubectl delete pod</span> <span class="val">mynginxpod</span>      <span class="comment"># 4. delete a pod</span>
+<span class="cmd">kubectl get deployments</span>            <span class="comment"># 5. list all deployments</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'kubectl get pods\nkubectl get nodes\nkubectl describe pod mynginxpod\nkubectl delete pod mynginxpod\nkubectl get deployments')">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ AZURE SECTION ═══ -->
+  <div class="section-header" data-cat="azure">
+    <div class="section-icon azure">☁</div>
+    <span class="section-name">Microsoft Azure</span>
+    <span class="section-count">3 practicals</span>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card" data-cat="azure" id="card3">
+    <button class="card-trigger" onclick="toggle('card3')">
+      <span class="card-num">03</span>
+      <div class="card-main">
+        <div class="card-title">Configure RBAC for Azure Resource Group</div>
+        <div class="card-preview">Control who can access what in Azure</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-azure">Azure IAM</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is RBAC?</div>
+        <div class="explain-text">
+          <strong>Role-Based Access Control (RBAC)</strong> is a security system where you control access by assigning <em>roles</em>. Instead of giving someone a key to everything, you give them a role like "Reader" (can only view) or "Contributor" (can create and manage). A <strong>Resource Group</strong> in Azure is just a folder that holds your cloud resources (VMs, databases, etc.).
+        </div>
+      </div>
+      <div class="terms-grid">
+        <div class="term-card"><div class="term-word">Reader</div><div class="term-def">Can view everything. Cannot change anything.</div></div>
+        <div class="term-card"><div class="term-word">Contributor</div><div class="term-def">Can create & manage resources. Cannot change access.</div></div>
+        <div class="term-card"><div class="term-word">Owner</div><div class="term-def">Full control including changing who has access.</div></div>
+      </div>
+      <div class="code-label">Steps in Azure Portal</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Go to <strong>portal.azure.com</strong> → search "Resource Groups" → open yours</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Left sidebar → click <strong>"Access control (IAM)"</strong></div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Click <strong>"+ Add"</strong> → <strong>"Add role assignment"</strong></div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Choose a Role (e.g. <strong>Reader</strong>) → Next</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Under Members → click "Select members" → choose a user/email</div></div>
+        <div class="step-item"><div class="step-dot">6</div><div class="step-text">Click <strong>"Review + Assign"</strong> → Assign</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="card" data-cat="azure" id="card7">
+    <button class="card-trigger" onclick="toggle('card7')">
+      <span class="card-num">07</span>
+      <div class="card-main">
+        <div class="card-title">Create a Virtual Machine in Azure Portal</div>
+        <div class="card-preview">Portal UI — no commands needed</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-azure">Azure VM</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is a VM?</div>
+        <div class="explain-text">
+          A <strong>Virtual Machine (VM)</strong> is a computer that runs inside another computer — but over the cloud. Azure hosts thousands of physical servers in datacenters. When you create a VM, you get your own private section of one of those servers. You can install software on it, run websites, or use it like a remote computer. You pay only for what you use.
+        </div>
+      </div>
+      <div class="code-label">Steps in Azure Portal</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text"><strong>portal.azure.com</strong> → search "Virtual Machines" → click Create → "Azure virtual machine"</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Select your <strong>Subscription</strong> & <strong>Resource Group</strong> (create new if needed)</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">VM Name (e.g. <strong>MyLabVM</strong>), Region (choose nearest), Image: <strong>Ubuntu 22.04 LTS</strong></div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Size: <strong>Standard_B1s</strong> — cheapest option, fine for lab</div></div>
+        <div class="step-item"><div class="step-dot">5</div><div class="step-text">Authentication: choose <strong>Password</strong> → set username & password</div></div>
+        <div class="step-item"><div class="step-dot">6</div><div class="step-text">Click <strong>"Review + Create"</strong> → Create. Takes ~2 minutes to deploy.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="card" data-cat="azure" id="card10">
+    <button class="card-trigger" onclick="toggle('card10')">
+      <span class="card-num">10</span>
+      <div class="card-main">
+        <div class="card-title">Enable Azure Monitor for a VM</div>
+        <div class="card-preview">The health dashboard for your cloud VM</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-azure">Monitoring</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is Azure Monitor?</div>
+        <div class="explain-text">
+          <strong>Azure Monitor</strong> is like a health dashboard for your cloud resources. It collects real-time data — CPU usage, memory, disk read/write, network traffic — from your VM and displays it as graphs. You can also set alerts: "if CPU goes above 90%, send me an email." Without monitoring, you'd never know if your server is struggling.
+        </div>
+      </div>
+      <div class="code-label">Steps in Azure Portal</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Go to your VM in Azure Portal</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Left sidebar → scroll to <strong>"Monitoring"</strong> section → click <strong>"Insights"</strong></div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">Click <strong>"Enable"</strong> — Azure installs the Monitor Agent on your VM automatically</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">After a few minutes, you'll see live graphs for CPU, Memory, Disk, Network</div></div>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">If sir asks</div>
+        <div class="viva-text">"Azure Monitor is an observability service. It collects metrics and logs from Azure resources and provides dashboards and alerts so you can proactively respond to performance issues before they affect users."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CI/CD SECTION ═══ -->
+  <div class="section-header" data-cat="ci">
+    <div class="section-icon ci">⚙</div>
+    <span class="section-name">CI/CD with Jenkins</span>
+    <span class="section-count">1 practical</span>
+  </div>
+
+  <!-- Q9 -->
+  <div class="card" data-cat="ci" id="card9">
+    <button class="card-trigger" onclick="toggle('card9')">
+      <span class="card-num">09</span>
+      <div class="card-main">
+        <div class="card-title">CI/CD pipeline using Jenkins</div>
+        <div class="card-preview">Automate build & deploy of Dockerized app</div>
+      </div>
+      <div class="card-right">
+        <span class="tag tag-ci">Jenkins</span>
+        <div class="chevron-icon"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></div>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="divider"></div>
+      <div class="explain-box">
+        <div class="explain-label">What is CI/CD?</div>
+        <div class="explain-text">
+          Imagine every time a developer pushes new code to GitHub, someone has to manually build it, test it, and deploy it. That's slow and error-prone. <strong>CI/CD</strong> automates this. <strong>CI (Continuous Integration)</strong> = automatically build and test every code change. <strong>CD (Continuous Deployment)</strong> = automatically deploy it if tests pass. <strong>Jenkins</strong> is the automation server that runs these pipelines.
+        </div>
+      </div>
+      <div class="code-label">Step 1 — Run Jenkins using Docker</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker run</span> <span class="flag">-d</span> <span class="flag">-p</span> <span class="val">8080:8080</span> <span class="val">jenkins/jenkins:lts</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker run -d -p 8080:8080 jenkins/jenkins:lts')">Copy</button>
+      </div>
+      <div class="code-label">Step 2 — Setup & create pipeline</div>
+      <div class="steps">
+        <div class="step-item"><div class="step-dot">1</div><div class="step-text">Open <strong>http://localhost:8080</strong> → get initial admin password from the terminal logs</div></div>
+        <div class="step-item"><div class="step-dot">2</div><div class="step-text">Complete setup wizard → install suggested plugins</div></div>
+        <div class="step-item"><div class="step-dot">3</div><div class="step-text">New Item → <strong>Freestyle Project</strong> → give it a name</div></div>
+        <div class="step-item"><div class="step-dot">4</div><div class="step-text">Build Steps → "Execute shell" → add your Docker commands</div></div>
+      </div>
+      <div class="code-label">Shell build commands to add in Jenkins</div>
+      <div class="code-wrap">
+        <pre class="code-block"><span class="cmd">docker build</span> <span class="flag">-t</span> <span class="val">myapp .</span>
+<span class="cmd">docker run</span> <span class="flag">-d</span> <span class="flag">-p</span> <span class="val">5000:5000</span> <span class="val">myapp</span></pre>
+        <button class="copy-btn" onclick="copyCode(this, 'docker build -t myapp .\ndocker run -d -p 5000:5000 myapp')">Copy</button>
+      </div>
+      <div class="viva-tip">
+        <div class="viva-label">Concept to say</div>
+        <div class="viva-text">A <strong>Jenkinsfile</strong> is a text file that defines pipeline stages in code — Build, Test, Deploy. It lives inside your GitHub repo so the pipeline is version-controlled just like your application code. This is called "Pipeline as Code."</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Prepared for <strong>TY-BCA-D</strong> — School of Computer Studies, Sri Balaji University Pune</p>
+  <p style="margin-top: 6px;">Computer Laboratory-1: Cloud Infrastructure &amp; Orchestration &nbsp;·&nbsp; All the best tomorrow.</p>
+</footer>
+
+<script>
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+    updateProgress();
+  }
+
+  function filter(cat, btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const cards = document.querySelectorAll('.card');
+    const headers = document.querySelectorAll('.section-header');
+    if (cat === 'all') {
+      cards.forEach(c => c.classList.remove('hidden'));
+      headers.forEach(h => h.style.display = '');
+    } else {
+      cards.forEach(c => {
+        c.dataset.cat === cat ? c.classList.remove('hidden') : c.classList.add('hidden');
+      });
+      headers.forEach(h => {
+        h.dataset.cat === cat ? h.style.display = '' : h.style.display = 'none';
+      });
+    }
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.card:not(.hidden)').length;
+    const open = document.querySelectorAll('.card.open:not(.hidden)').length;
+    document.getElementById('progressFill').style.width = total ? (open / total * 100) + '%' : '0%';
+  }
+
+  function copyCode(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+
+  // Smooth scroll progress on scroll
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    const pct = total > 0 ? (window.scrollY / total * 100) : 0;
+    if (document.querySelectorAll('.card.open').length === 0) {
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+  });
+</script>
+</body>
+</html>
